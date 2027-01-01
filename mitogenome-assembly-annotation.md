@@ -31,8 +31,8 @@ samtools fastq -@ 4 [file name input].bam | gzip > [file name output].fastq.gz
 
 3. **Genome Assembly & Annotation:** MitoHiFi via Galaxy -- Assemble the compressed FASTQ.gz reads de novo into a complete circular mitochondrial genome and automatically annotate its functional genes
 
-**MitoHiFi**
 '''
+### MitoHiFi
 Input File
 1. Reads sample format (fastq.gz)
 2. sequence reference genome assembly format (.fasta) 

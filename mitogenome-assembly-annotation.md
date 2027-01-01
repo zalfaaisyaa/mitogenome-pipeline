@@ -1,8 +1,6 @@
 # Mitogenome Assembly & Annotation of *Hermetia illucens*
 Workflow notes, scripts, and visualizations for *H. illucens* mitogenome annotation.
 
-**Status:** Manuscript in preparation  
-
 ## Overview
 This repository documents the computational workflow used to assemble, annotate, and analyze the mitochondrial genome of *H. illucens*, focusing on comparative mitogenomics.
 

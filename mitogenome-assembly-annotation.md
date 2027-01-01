@@ -15,10 +15,10 @@ This repository documents the computational workflow used to assemble, annotate,
 
 ## 🛠️ Tools Bioinformatics
 1. **Quality Control Reads:** instrument-generated -- Read QC is the process of checking and filtering raw sequencing data to ensure that only accurate, error-free DNA reads are used for downstream analysis.
-- **'Phred Quality Score'** - Min ≥ Q20 (99% accuracy) for long-read sequencing (PacBio/ONT), or ≥ Q30 (99.9% accuracy) for short-read (Illumina)
-- **'Adapter Contamination'**- 0% (or < 1%, completely trimmed)
-- **'GC Content'** - Organism-dependent
-- **'Read Length'** - Depends on sequencing platform specifications (typically > 10,000 bp for long-read)
+- **Phred Quality Score** - Min ≥ Q20 (99% accuracy) for long-read sequencing (PacBio/ONT), or ≥ Q30 (99.9% accuracy) for short-read (Illumina)
+- **Adapter Contamination**- 0% (or < 1%, completely trimmed)
+- **GC Content** - Organism-dependent (%)
+- **Read Length** - Depends on sequencing platform specifications (typically > 10,000 bp for long-read)
    
 2. **Prepartion Data:** Samtools (via Bash Terminal)
    <u>Basic Knowledge:<u/> Convert files to compressed FASTQ.gz format to meet the input requirements of downstream de novo assembly tools while reducing file size for                                 faster upload and storage efficiency

@@ -1,4 +1,4 @@
-# Mitogenome Analysis of *Hermetia illucens*
+# Mitogenome Assembly of *Hermetia illucens*
 Workflow notes, scripts, and visualizations for *H. illucens* mitogenome annotation
 
 **Status:** Manuscript in preparation  

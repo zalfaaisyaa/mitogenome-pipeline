@@ -20,26 +20,25 @@ This repository documents the computational workflow used to assemble, annotate,
 - **GC Content** : Organism-dependent (%)
 - **Read Length** : Depends on sequencing platform specifications (typically > 10,000 bp for long-read)
    
-2. **Prepartion Data:** Samtools (via Bash Terminal)
-   <u>Basic Knowledge:<u/> Convert files to compressed FASTQ.gz format to meet the input requirements of downstream de novo assembly tools while reducing file size for                                 faster upload and storage efficiency
-   <u>Step by Step:<u/> 
-3. **Genome Assembly & Annotation:** MitoHiFi via Galaxy
-   <u>Basic Knowledge:<u/> Assemble the compressed FASTQ.gz reads de novo into a complete circular mitochondrial genome and automatically annotate its functional genes
-   <u>Step by Step:<u/> 
-   
-4. **Quality Control Genome Assembly:** QUAST via Galaxy
-   <u>Basic Knowledge:<u/> Assess the completeness, structural integrity, and accuracy of the assembled mitochondrial genome to confirm that it forms a clean, circular,                                contamination-free
-   <u>Step by Step:<u/>
+2. **Prepartion Data:** Samtools (via Bash Terminal) -- Convert files to compressed FASTQ.gz format to meet the input requirements of downstream de novo assembly tools while reducing file size for faster upload and storage efficiency
+
+'''bash
+# Convert BAM to compressed FASTQ.gz (replace [file name] with your own)
+samtools fastq -@ 4 [file name input].bam | gzip > [file name output].fastq.gz
+'''
+
+3. **Genome Assembly & Annotation:** MitoHiFi via Galaxy -- Assemble the compressed FASTQ.gz reads de novo into a complete circular mitochondrial genome and automatically annotate its functional genes
  
-5. **D-loop Homology Search**
-   <u>Basic Knowledge:<u/> Identify and confirm the boundaries of the non-coding D-loop (control region) within the assembled mitogenome by aligning it against closely                                 related reference sequences
-   <u>Step by Step:<u/>
-6. **Annotation Curation:** SnapGene
-   <u>Basic Knowledge:<u/> Manually inspect, refine, and validate automated gene annotations
-   <u>Step by Step:<u/>
-7. **Visualization:** OGDRAW via CHLOROBOX
-   <u>Basic Knowledge:<u/> Generate a circular map of the curated mitochondrial genome to visually represent gene organization, feature orientations, and key structural                                elements (such as the D-loop).
-   <u>Step by Step:<u/>
+4. **Quality Control Genome Assembly:** QUAST via Galaxy -- Assess the completeness, structural integrity, and accuracy of the assembled mitochondrial genome to confirm that it forms a clean, circular, contamination-free
+ 
+5. **D-loop Homology Search** : BLASTn -- Identify and confirm the boundaries of the non-coding D-loop (control region) within the assembled mitogenome by aligning it against closely related reference sequences
+
+6. **Annotation Curation:** SnapGene -- Manually inspect, refine, and validate automated gene annotations
+'''SnapGene
+Block coordinate D-loop -> Righ Click --> Add Feature --> Fill Name, Type & Range --> Save
+'''
+
+8. **Visualization:** OGDRAW via CHLOROBOX -- Generate a circular map of the curated mitochondrial genome to visually represent gene organization, feature orientations, and key structural elements (such as the D-loop).
 
 ## 📂 Repository Structure
 - `scripts/` — R scripts, Bash/Zsh commands, and UseGalaxy workflow notes

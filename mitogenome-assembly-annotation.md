@@ -31,7 +31,7 @@ samtools fastq -@ 4 [file name input].bam | gzip > [file name output].fastq.gz
 
 3. **Genome Assembly & Annotation:** MitoHiFi via Galaxy -- Assemble the compressed FASTQ.gz reads de novo into a complete circular mitochondrial genome and automatically annotate its functional genes
 
-'''
+```
 ~ MitoHiFi
 Input File
 1. Reads sample format (fastq.gz)
@@ -49,6 +49,7 @@ Adjust
  ```
  ~ QUAST
  Input File : complete assembly sequence format (.fasta) from MitoHiFi
+ ```
  
 5. **D-loop Homology Search** : BLASTn -- Identify and confirm the boundaries of the non-coding D-loop (control region) within the assembled mitogenome by aligning it against closely related reference sequences
 

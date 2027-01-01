@@ -14,7 +14,7 @@ This repository documents the computational workflow used to assemble, annotate,
 </p>
 
 ## 🛠️ Tools Bioinformatics
-1. **Quality Control Reads:** instrument-generated - *Basic Knowledge:* Read QC is the process of checking and filtering raw sequencing data to ensure that only accurate, error-free DNA reads are used for downstream analysis.
+1. **Quality Control Reads:** instrument-generated -- Read QC is the process of checking and filtering raw sequencing data to ensure that only accurate, error-free DNA reads are used for downstream analysis.
 - **'Phred Quality Score'** - Min ≥ Q20 (99% accuracy) for long-read sequencing (PacBio/ONT), or ≥ Q30 (99.9% accuracy) for short-read (Illumina)
 - **'Adapter Contamination'**- 0% (or < 1%, completely trimmed)
 - **'GC Content'** - Organism-dependent

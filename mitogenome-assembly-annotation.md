@@ -22,22 +22,47 @@ This repository documents the computational workflow used to assemble, annotate,
    
 2. **Prepartion Data:** Samtools (via Bash Terminal) -- Convert files to compressed FASTQ.gz format to meet the input requirements of downstream de novo assembly tools while reducing file size for faster upload and storage efficiency
 
+
+**Bash**
 Convert BAM to compressed FASTQ.gz (replace [file name] with your own)
 ```
-**bash** 
 samtools fastq -@ 4 [file name input].bam | gzip > [file name output].fastq.gz
 ```
 
 3. **Genome Assembly & Annotation:** MitoHiFi via Galaxy -- Assemble the compressed FASTQ.gz reads de novo into a complete circular mitochondrial genome and automatically annotate its functional genes
 
+**MitoHiFi**
+'''
+Input File
+1. Reads sample format (fastq.gz)
+2. sequence reference genome assembly format (.fasta) 
+3. annotationreference genome assembly format (.gb)
+
+Adjust
+- Input mode : assembled contigs & scaffold/reads
+- Choose between animal or plant
+- Genetic code
+```
+
 4. **Quality Control Genome Assembly:** QUAST via Galaxy -- Assess the completeness, structural integrity, and accuracy of the assembled mitochondrial genome to confirm that it forms a clean, circular, contamination-free
+
+ ```
+ ### QUAST
+ Input File : complete assembly sequence format (.fasta) from MitoHiFi
  
 5. **D-loop Homology Search** : BLASTn -- Identify and confirm the boundaries of the non-coding D-loop (control region) within the assembled mitogenome by aligning it against closely related reference sequences
 
 ```
+### Steps BLASTn
+1. Combine the closely related reference D-loop sequence with the complete assembled mitogenome sequence (our sample) into a single `.fasta` file.
+2. Run **BLASTn** to align the sequences.
+3. Record the D-loop coordinates based on the overlapping alignment region.
+```
+
 6. **Annotation Curation:** SnapGene -- Manually inspect, refine, and validate automated gene annotations
 
-```SnapGene
+```
+### SnapGene 
 Block coordinate sequence D-loop -> Righ Click --> Add Feature --> Fill Name, Type & Range --> Save
 ```
 

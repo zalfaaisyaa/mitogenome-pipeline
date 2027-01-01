@@ -32,7 +32,7 @@ samtools fastq -@ 4 [file name input].bam | gzip > [file name output].fastq.gz
 3. **Genome Assembly & Annotation:** MitoHiFi via Galaxy -- Assemble the compressed FASTQ.gz reads de novo into a complete circular mitochondrial genome and automatically annotate its functional genes
 
 '''
-### MitoHiFi
+~ MitoHiFi
 Input File
 1. Reads sample format (fastq.gz)
 2. sequence reference genome assembly format (.fasta) 
@@ -47,13 +47,13 @@ Adjust
 4. **Quality Control Genome Assembly:** QUAST via Galaxy -- Assess the completeness, structural integrity, and accuracy of the assembled mitochondrial genome to confirm that it forms a clean, circular, contamination-free
 
  ```
- ### QUAST
+ ~ QUAST
  Input File : complete assembly sequence format (.fasta) from MitoHiFi
  
 5. **D-loop Homology Search** : BLASTn -- Identify and confirm the boundaries of the non-coding D-loop (control region) within the assembled mitogenome by aligning it against closely related reference sequences
 
 ```
-### Steps BLASTn
+~ Steps BLASTn
 1. Combine the closely related reference D-loop sequence with the complete assembled mitogenome sequence (our sample) into a single `.fasta` file.
 2. Run **BLASTn** to align the sequences.
 3. Record the D-loop coordinates based on the overlapping alignment region.
@@ -62,17 +62,16 @@ Adjust
 6. **Annotation Curation:** SnapGene -- Manually inspect, refine, and validate automated gene annotations
 
 ```
-### SnapGene 
-Block coordinate sequence D-loop -> Righ Click --> Add Feature --> Fill Name, Type & Range --> Save
+~ SnapGene 
+Block coordinate sequence D-loop -> Righ Click --> Add Feature --> Fill Name, Type & Range --> Save full annotation as GenBank (.gb)
 ```
 
 8. **Visualization:** OGDRAW via CHLOROBOX -- Generate a circular map of the curated mitochondrial genome to visually represent gene organization, feature orientations, and key structural elements (such as the D-loop).
 
-## 📂 Repository Structure
-- `scripts/` — R scripts, Bash/Zsh commands, and UseGalaxy workflow notes
-- `results/figures/` — Generated plots and mitogenome visualization figures
-- `results/tables/` — Summary tables (e.g., gene features, codon usage)
-- `data/` — Data sources and metadata *(raw sequencing reads are excluded)*
+```
+~ OGDRAW
+Input File: File full annotation (.gb)
+,,,
 
 - **Key Word:** *Hermetia illucens*, mitogenome, mtDNA, genome, assembly, pipeline, bioinformatics
 
